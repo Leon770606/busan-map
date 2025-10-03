@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.6.0/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.6.0/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_4c2fa87998ecb4839b1e7b3e50847211 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+            </style>
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+</head>
+<body>
+    
+    
+<div style="position: fixed; bottom: 20px; left: 20px; z-index: 9999; background: white; padding: 10px 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px;">
+<b>圖例</b><br>
+<span style="color:#2A81CB;">■</span> 景點　
+<span style="color:#CB2B3E;">■</span> 美食　
+<span style="color:#3CB371;">■</span> 景點/美食
+</div>
+    
+            <div class="folium-map" id="map_4c2fa87998ecb4839b1e7b3e50847211" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_4c2fa87998ecb4839b1e7b3e50847211 = L.map(
+                "map_4c2fa87998ecb4839b1e7b3e50847211",
+                {
+                    center: [35.1667, 129.0667],
+                    crs: L.CRS.EPSG3857,
+                    zoom: 12,
+                    zoomControl: true,
+                    preferCanvas: false,
+                }
+            );
+            L.control.scale().addTo(map_4c2fa87998ecb4839b1e7b3e50847211);
+
+            
+
+        
+    
+            var tile_layer_aa6b6235cf3910b957b64776273050fc = L.tileLayer(
+                "https://cartodb-basemaps-{s}.global.ssl.fastly.net/light_all/{z}/{x}/{y}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"http://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"http://cartodb.com/attributions\"\u003eCartoDB\u003c/a\u003e, CartoDB \u003ca href =\"http://cartodb.com/attributions\"\u003eattributions\u003c/a\u003e", "detectRetina": false, "maxNativeZoom": 18, "maxZoom": 18, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            ).addTo(map_4c2fa87998ecb4839b1e7b3e50847211);
+        
+    
+            var feature_group_c5ff60dd84676b552ac3de62e61adc37 = L.featureGroup(
+                {}
+            ).addTo(map_4c2fa87998ecb4839b1e7b3e50847211);
+        
+    
+            var marker_cluster_60436d81e4f27a8b9228155fda1b3ad8 = L.markerClusterGroup(
+                {}
+            );
+            feature_group_c5ff60dd84676b552ac3de62e61adc37.addLayer(marker_cluster_60436d81e4f27a8b9228155fda1b3ad8);
+        
+    
+            var marker_b6c765ba5192b1aab752ebf8a094e145 = L.marker(
+                [35.159004, 129.161079],
+                {}
+            ).addTo(marker_cluster_60436d81e4f27a8b9228155fda1b3ad8);
+        
+    
+            var icon_7aed262a66f99f667568187a33a096f8 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_b6c765ba5192b1aab752ebf8a094e145.setIcon(icon_7aed262a66f99f667568187a33a096f8);
+        
+    
+        var popup_9a177ef514b95f7486d16e51b3a851e4 = L.popup({"maxWidth": 320});
+
+        
+            var html_56b5ea58b7800f5940090d6a2476714b = $(`<div id="html_56b5ea58b7800f5940090d6a2476714b" style="width: 100.0%; height: 100.0%;">     <b>海雲臺海水浴場</b><br>     類型：景點<br>     地址：264 Haeundaehaebyeon-ro, Haeundae-gu, Busan<br>     推薦：釜山最知名海灘，夏季活動與節慶多。     </div>`)[0];
+            popup_9a177ef514b95f7486d16e51b3a851e4.setContent(html_56b5ea58b7800f5940090d6a2476714b);
+        
+
+        marker_b6c765ba5192b1aab752ebf8a094e145.bindPopup(popup_9a177ef514b95f7486d16e51b3a851e4)
+        ;
+
+        
+    
+    
+            marker_b6c765ba5192b1aab752ebf8a094e145.bindTooltip(
+                `<div>
+                     海雲臺海水浴場
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_74f78979fe8b045b7e0463ebf8334eaf = L.marker(
+                [35.15417, 129.12056],
+                {}
+            ).addTo(marker_cluster_60436d81e4f27a8b9228155fda1b3ad8);
+        
+    
+            var icon_002126e4b3fc7d55be062f4b77198b9d = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_74f78979fe8b045b7e0463ebf8334eaf.setIcon(icon_002126e4b3fc7d55be062f4b77198b9d);
+        
+    
+        var popup_8e46d43d290fbc3be21ca47651b0744b = L.popup({"maxWidth": 320});
+
+        
+            var html_af2696542726c32d26dbe8eec3908c02 = $(`<div id="html_af2696542726c32d26dbe8eec3908c02" style="width: 100.0%; height: 100.0%;">     <b>廣安里海水浴場（含廣安大橋夜景）</b><br>     類型：景點<br>     地址：Gwangan 2-dong, Suyeong-gu, Busan<br>     推薦：正面欣賞廣安大橋夜景、周邊美食咖啡多。     </div>`)[0];
+            popup_8e46d43d290fbc3be21ca47651b0744b.setContent(html_af2696542726c32d26dbe8eec3908c02);
+        
+
+        marker_74f78979fe8b045b7e0463ebf8334eaf.bindPopup(popup_8e46d43d290fbc3be21ca47651b0744b)
+        ;
+
+        
+    
+    
+            marker_74f78979fe8b045b7e0463ebf8334eaf.bindTooltip(
+                `<div>
+                     廣安里海水浴場（含廣安大橋夜景）
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_2842bf5be04b7edc3ac3a90a2fc96f1e = L.marker(
+                [35.18806, 129.22306],
+                {}
+            ).addTo(marker_cluster_60436d81e4f27a8b9228155fda1b3ad8);
+        
+    
+            var icon_d118e05f8745e623df5aeecc2f51f0b1 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_2842bf5be04b7edc3ac3a90a2fc96f1e.setIcon(icon_d118e05f8745e623df5aeecc2f51f0b1);
+        
+    
+        var popup_0641ef18868cff51f79090ce333bd469 = L.popup({"maxWidth": 320});
+
+        
+            var html_f696a9e8132bc11dfb9361a340615429 = $(`<div id="html_f696a9e8132bc11dfb9361a340615429" style="width: 100.0%; height: 100.0%;">     <b>海東龍宮寺</b><br>     類型：景點<br>     地址：86 Yonggung-gil, Gijang-gun, Busan<br>     推薦：少見的臨海寺廟，日出熱門。     </div>`)[0];
+            popup_0641ef18868cff51f79090ce333bd469.setContent(html_f696a9e8132bc11dfb9361a340615429);
+        
+
+        marker_2842bf5be04b7edc3ac3a90a2fc96f1e.bindPopup(popup_0641ef18868cff51f79090ce333bd469)
+        ;
+
+        
+    
+    
+            marker_2842bf5be04b7edc3ac3a90a2fc96f1e.bindTooltip(
+                `<div>
+                     海東龍宮寺
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_6f3db7b402e3144609b39cb5e07eecc3 = L.marker(
+                [35.09739, 129.01059],
+                {}
+            ).addTo(marker_cluster_60436d81e4f27a8b9228155fda1b3ad8);
+        
+    
+            var icon_c7feffc4605d739297671e3102cfda1b = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_6f3db7b402e3144609b39cb5e07eecc3.setIcon(icon_c7feffc4605d739297671e3102cfda1b);
+        
+    
+        var popup_3383d3136ce8ddf1436ff2123921b21e = L.popup({"maxWidth": 320});
+
+        
+            var html_a98cc7f32fd45d3fc0863f0a553312b5 = $(`<div id="html_a98cc7f32fd45d3fc0863f0a553312b5" style="width: 100.0%; height: 100.0%;">     <b>甘川文化村</b><br>     類型：景點<br>     地址：203 Gamnae 2-ro, Saha-gu, Busan<br>     推薦：彩色山城＋公共藝術步道。     </div>`)[0];
+            popup_3383d3136ce8ddf1436ff2123921b21e.setContent(html_a98cc7f32fd45d3fc0863f0a553312b5);
+        
+
+        marker_6f3db7b402e3144609b39cb5e07eecc3.bindPopup(popup_3383d3136ce8ddf1436ff2123921b21e)
+        ;
+
+        
+    
+    
+            marker_6f3db7b402e3144609b39cb5e07eecc3.bindTooltip(
+                `<div>
+                     甘川文化村
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_bd8f597b9e23a298bd4a9ed983dbe5b8 = L.marker(
+                [35.1609, 129.2039],
+                {}
+            ).addTo(marker_cluster_60436d81e4f27a8b9228155fda1b3ad8);
+        
+    
+            var icon_fa7950fd34559d0257e075063d30edaa = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_bd8f597b9e23a298bd4a9ed983dbe5b8.setIcon(icon_fa7950fd34559d0257e075063d30edaa);
+        
+    
+        var popup_2ebb836539330d7e12cb5b35e0862d94 = L.popup({"maxWidth": 320});
+
+        
+            var html_de5a7bfaff8a922a306a3cbc9f0f7160 = $(`<div id="html_de5a7bfaff8a922a306a3cbc9f0f7160" style="width: 100.0%; height: 100.0%;">     <b>海雲臺藍線公園 Sky Capsule</b><br>     類型：景點<br>     地址：116 Cheongsapo-ro, Haeundae-gu, Busan<br>     推薦：海岸線膠囊列車，旺季需預約。     </div>`)[0];
+            popup_2ebb836539330d7e12cb5b35e0862d94.setContent(html_de5a7bfaff8a922a306a3cbc9f0f7160);
+        
+
+        marker_bd8f597b9e23a298bd4a9ed983dbe5b8.bindPopup(popup_2ebb836539330d7e12cb5b35e0862d94)
+        ;
+
+        
+    
+    
+            marker_bd8f597b9e23a298bd4a9ed983dbe5b8.bindTooltip(
+                `<div>
+                     海雲臺藍線公園 Sky Capsule
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_c10e768766af766fbfe73cf531406366 = L.marker(
+                [35.091333, 129.024667],
+                {}
+            ).addTo(marker_cluster_60436d81e4f27a8b9228155fda1b3ad8);
+        
+    
+            var icon_6a7c18d0ade9790576cfedd038ae802c = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "green", "prefix": "glyphicon"}
+            );
+            marker_c10e768766af766fbfe73cf531406366.setIcon(icon_6a7c18d0ade9790576cfedd038ae802c);
+        
+    
+        var popup_245db04433ebd24e8f7e73cc56d8a033 = L.popup({"maxWidth": 320});
+
+        
+            var html_65fad4b258db4f550a9b65198a8b7f1e = $(`<div id="html_65fad4b258db4f550a9b65198a8b7f1e" style="width: 100.0%; height: 100.0%;">     <b>札嘎其市場</b><br>     類型：景點/美食<br>     地址：52 Jagalchihaean-ro, Jung-gu, Busan<br>     推薦：全韓最大海鮮市場，可代客料理。     </div>`)[0];
+            popup_245db04433ebd24e8f7e73cc56d8a033.setContent(html_65fad4b258db4f550a9b65198a8b7f1e);
+        
+
+        marker_c10e768766af766fbfe73cf531406366.bindPopup(popup_245db04433ebd24e8f7e73cc56d8a033)
+        ;
+
+        
+    
+    
+            marker_c10e768766af766fbfe73cf531406366.bindTooltip(
+                `<div>
+                     札嘎其市場
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_e7ebd318e048711dfffe25d42a44b629 = L.marker(
+                [35.1008, 129.0326],
+                {}
+            ).addTo(marker_cluster_60436d81e4f27a8b9228155fda1b3ad8);
+        
+    
+            var icon_d599de98872e9b175785dafa10af939e = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_e7ebd318e048711dfffe25d42a44b629.setIcon(icon_d599de98872e9b175785dafa10af939e);
+        
+    
+        var popup_1b792231e01faf0a8098dc28f8ff6946 = L.popup({"maxWidth": 320});
+
+        
+            var html_959224ca3662697d025b011d2c4ae43c = $(`<div id="html_959224ca3662697d025b011d2c4ae43c" style="width: 100.0%; height: 100.0%;">     <b>國際市場</b><br>     類型：景點<br>     地址：Sinchang-dong 4-ga, Jung-gu, Busan<br>     推薦：傳統市場、鄰 BIFF 廣場。     </div>`)[0];
+            popup_1b792231e01faf0a8098dc28f8ff6946.setContent(html_959224ca3662697d025b011d2c4ae43c);
+        
+
+        marker_e7ebd318e048711dfffe25d42a44b629.bindPopup(popup_1b792231e01faf0a8098dc28f8ff6946)
+        ;
+
+        
+    
+    
+            marker_e7ebd318e048711dfffe25d42a44b629.bindTooltip(
+                `<div>
+                     國際市場
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_d7038c2e6a9629a910d132cabc62de98 = L.marker(
+                [35.0512, 129.0855],
+                {}
+            ).addTo(marker_cluster_60436d81e4f27a8b9228155fda1b3ad8);
+        
+    
+            var icon_ea5454004f6aa725cb663fda535a30e3 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_d7038c2e6a9629a910d132cabc62de98.setIcon(icon_ea5454004f6aa725cb663fda535a30e3);
+        
+    
+        var popup_a209ee960d2e2310c2d71c0c5b3b76e7 = L.popup({"maxWidth": 320});
+
+        
+            var html_dc5ad3f3bdcdf7c036515fa856fb2a7d = $(`<div id="html_dc5ad3f3bdcdf7c036515fa856fb2a7d" style="width: 100.0%; height: 100.0%;">     <b>太宗台（Taejongdae）</b><br>     類型：景點<br>     地址：24 Jeonmang-ro, Yeongdo-gu, Busan<br>     推薦：臨海懸崖景觀，遊園列車。     </div>`)[0];
+            popup_a209ee960d2e2310c2d71c0c5b3b76e7.setContent(html_dc5ad3f3bdcdf7c036515fa856fb2a7d);
+        
+
+        marker_d7038c2e6a9629a910d132cabc62de98.bindPopup(popup_a209ee960d2e2310c2d71c0c5b3b76e7)
+        ;
+
+        
+    
+    
+            marker_d7038c2e6a9629a910d132cabc62de98.bindTooltip(
+                `<div>
+                     太宗台（Taejongdae）
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_11e7fd50eaa632daa4bd079d3635ec7d = L.marker(
+                [35.1016, 129.032],
+                {}
+            ).addTo(marker_cluster_60436d81e4f27a8b9228155fda1b3ad8);
+        
+    
+            var icon_b178fd118aba705e527756563368af71 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_11e7fd50eaa632daa4bd079d3635ec7d.setIcon(icon_b178fd118aba705e527756563368af71);
+        
+    
+        var popup_94dff80498a502e0c0c50ec92c55eaf7 = L.popup({"maxWidth": 320});
+
+        
+            var html_48a9a9e5c78261ad75679087147fe1c2 = $(`<div id="html_48a9a9e5c78261ad75679087147fe1c2" style="width: 100.0%; height: 100.0%;">     <b>釜山塔（龍頭山公園）</b><br>     類型：景點<br>     地址：37-55 Yongdusan-gil, Jung-gu, Busan<br>     推薦：市中心制高點觀景，鄰南浦商圈。     </div>`)[0];
+            popup_94dff80498a502e0c0c50ec92c55eaf7.setContent(html_48a9a9e5c78261ad75679087147fe1c2);
+        
+
+        marker_11e7fd50eaa632daa4bd079d3635ec7d.bindPopup(popup_94dff80498a502e0c0c50ec92c55eaf7)
+        ;
+
+        
+    
+    
+            marker_11e7fd50eaa632daa4bd079d3635ec7d.bindTooltip(
+                `<div>
+                     釜山塔（龍頭山公園）
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_a8331b4ac1f901e3f3d9d6514424805b = L.marker(
+                [35.2832, 129.0919],
+                {}
+            ).addTo(marker_cluster_60436d81e4f27a8b9228155fda1b3ad8);
+        
+    
+            var icon_c38cc52b723b7582208de138bce7200c = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "blue", "prefix": "glyphicon"}
+            );
+            marker_a8331b4ac1f901e3f3d9d6514424805b.setIcon(icon_c38cc52b723b7582208de138bce7200c);
+        
+    
+        var popup_717a362a80a023062e81ed0ec5634305 = L.popup({"maxWidth": 320});
+
+        
+            var html_c55ced4ac39228a6d81c85b833bf9fda = $(`<div id="html_c55ced4ac39228a6d81c85b833bf9fda" style="width: 100.0%; height: 100.0%;">     <b>梵魚寺（Beomeosa）</b><br>     類型：景點<br>     地址：250 Beomeosa-ro, Geumjeong-gu, Busan<br>     推薦：釜山代表古剎，秋季賞楓銀杏。     </div>`)[0];
+            popup_717a362a80a023062e81ed0ec5634305.setContent(html_c55ced4ac39228a6d81c85b833bf9fda);
+        
+
+        marker_a8331b4ac1f901e3f3d9d6514424805b.bindPopup(popup_717a362a80a023062e81ed0ec5634305)
+        ;
+
+        
+    
+    
+            marker_a8331b4ac1f901e3f3d9d6514424805b.bindTooltip(
+                `<div>
+                     梵魚寺（Beomeosa）
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var feature_group_6e0e7c0406249135140bccd83d5d504c = L.featureGroup(
+                {}
+            ).addTo(map_4c2fa87998ecb4839b1e7b3e50847211);
+        
+    
+            var marker_cluster_0fb4afa03f228562ff27c5d0e6673bad = L.markerClusterGroup(
+                {}
+            );
+            feature_group_6e0e7c0406249135140bccd83d5d504c.addLayer(marker_cluster_0fb4afa03f228562ff27c5d0e6673bad);
+        
+    
+            var marker_adfd4084ea6c5b64a058b8797f0e440a = L.marker(
+                [35.0889, 129.0088],
+                {}
+            ).addTo(marker_cluster_0fb4afa03f228562ff27c5d0e6673bad);
+        
+    
+            var icon_e50a36b5e28d2229667ab63944c99779 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_adfd4084ea6c5b64a058b8797f0e440a.setIcon(icon_e50a36b5e28d2229667ab63944c99779);
+        
+    
+        var popup_da54e4fd30937ea3e9edcca1ab5bd366 = L.popup({"maxWidth": 320});
+
+        
+            var html_563d73bbbe6e881928e995f4dd3e63eb = $(`<div id="html_563d73bbbe6e881928e995f4dd3e63eb" style="width: 100.0%; height: 100.0%;">     <b>正直館（豬肉湯飯）</b><br>     類型：美食<br>     地址：6 Bibong-ro, Saha-gu, Busan<br>     推薦：米其林指南收錄，在地濃白湯頭。     </div>`)[0];
+            popup_da54e4fd30937ea3e9edcca1ab5bd366.setContent(html_563d73bbbe6e881928e995f4dd3e63eb);
+        
+
+        marker_adfd4084ea6c5b64a058b8797f0e440a.bindPopup(popup_da54e4fd30937ea3e9edcca1ab5bd366)
+        ;
+
+        
+    
+    
+            marker_adfd4084ea6c5b64a058b8797f0e440a.bindTooltip(
+                `<div>
+                     正直館（豬肉湯飯）
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_159595efe0382ab076fcd072b3abbd5a = L.marker(
+                [35.1296, 129.109],
+                {}
+            ).addTo(marker_cluster_0fb4afa03f228562ff27c5d0e6673bad);
+        
+    
+            var icon_6d10b3ed28f7188098567828ae210c67 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_159595efe0382ab076fcd072b3abbd5a.setIcon(icon_6d10b3ed28f7188098567828ae210c67);
+        
+    
+        var popup_fce9bb91ee757b41c483e93aaf80edcc = L.popup({"maxWidth": 320});
+
+        
+            var html_80f1627f988afb3d6ab235c24a165395 = $(`<div id="html_80f1627f988afb3d6ab235c24a165395" style="width: 100.0%; height: 100.0%;">     <b>南岳집（豬肉湯飯）</b><br>     類型：美食<br>     地址：#1068A, W square, 145 Bunpo-ro, Nam-gu, Busan<br>     推薦：米其林指南收錄，清爽系湯頭。     </div>`)[0];
+            popup_fce9bb91ee757b41c483e93aaf80edcc.setContent(html_80f1627f988afb3d6ab235c24a165395);
+        
+
+        marker_159595efe0382ab076fcd072b3abbd5a.bindPopup(popup_fce9bb91ee757b41c483e93aaf80edcc)
+        ;
+
+        
+    
+    
+            marker_159595efe0382ab076fcd072b3abbd5a.bindTooltip(
+                `<div>
+                     南岳집（豬肉湯飯）
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_a77f5500a67d323baf1ebe4ab90c9f07 = L.marker(
+                [35.1765, 129.079],
+                {}
+            ).addTo(marker_cluster_0fb4afa03f228562ff27c5d0e6673bad);
+        
+    
+            var icon_92fc4c7068335969e253160d8328b61c = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_a77f5500a67d323baf1ebe4ab90c9f07.setIcon(icon_92fc4c7068335969e253160d8328b61c);
+        
+    
+        var popup_4bbc32a5ea0ee82a866be8c0ed88f5b5 = L.popup({"maxWidth": 320});
+
+        
+            var html_04cd08d09642cfb67d3f75e478c7d130 = $(`<div id="html_04cd08d09642cfb67d3f75e478c7d130" style="width: 100.0%; height: 100.0%;">     <b>國際冷麵（小麥冷麵）</b><br>     類型：美食<br>     地址：23-6, Jungang-daero 1235beon-gil, Yeonje-gu, Busan<br>     推薦：釜山代表性小麥冷麵。     </div>`)[0];
+            popup_4bbc32a5ea0ee82a866be8c0ed88f5b5.setContent(html_04cd08d09642cfb67d3f75e478c7d130);
+        
+
+        marker_a77f5500a67d323baf1ebe4ab90c9f07.bindPopup(popup_4bbc32a5ea0ee82a866be8c0ed88f5b5)
+        ;
+
+        
+    
+    
+            marker_a77f5500a67d323baf1ebe4ab90c9f07.bindTooltip(
+                `<div>
+                     國際冷麵（小麥冷麵）
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_f4dbd376a46f52bb4bc4dbeefea947e3 = L.marker(
+                [35.0937, 129.0424],
+                {}
+            ).addTo(marker_cluster_0fb4afa03f228562ff27c5d0e6673bad);
+        
+    
+            var icon_dcbdd7892402f121a12c73c87050c4ab = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_f4dbd376a46f52bb4bc4dbeefea947e3.setIcon(icon_dcbdd7892402f121a12c73c87050c4ab);
+        
+    
+        var popup_d85a59bc274fb90e382b4395f9573336 = L.popup({"maxWidth": 320});
+
+        
+            var html_d7cad5d79106af0cef8692725d745a84 = $(`<div id="html_d7cad5d79106af0cef8692725d745a84" style="width: 100.0%; height: 100.0%;">     <b>三進魚糕（本店）</b><br>     類型：美食<br>     地址：36 Taejong-ro 99beon-gil, Yeongdo-gu, Busan<br>     推薦：百年魚糕品牌，可體驗課程。     </div>`)[0];
+            popup_d85a59bc274fb90e382b4395f9573336.setContent(html_d7cad5d79106af0cef8692725d745a84);
+        
+
+        marker_f4dbd376a46f52bb4bc4dbeefea947e3.bindPopup(popup_d85a59bc274fb90e382b4395f9573336)
+        ;
+
+        
+    
+    
+            marker_f4dbd376a46f52bb4bc4dbeefea947e3.bindTooltip(
+                `<div>
+                     三進魚糕（本店）
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_d8b1ce88edb6cdae7f08a4842008a483 = L.marker(
+                [35.1631, 129.1639],
+                {}
+            ).addTo(marker_cluster_0fb4afa03f228562ff27c5d0e6673bad);
+        
+    
+            var icon_4f4c798fb6f23c05558dad98dcdd1273 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_d8b1ce88edb6cdae7f08a4842008a483.setIcon(icon_4f4c798fb6f23c05558dad98dcdd1273);
+        
+    
+        var popup_0e4b7c03132a6b5cf3cde548a779bf53 = L.popup({"maxWidth": 320});
+
+        
+            var html_2e6d4c8f4846314425ab018c6bec32cb = $(`<div id="html_2e6d4c8f4846314425ab018c6bec32cb" style="width: 100.0%; height: 100.0%;">     <b>88炭火烤肉</b><br>     類型：美食<br>     地址：Haeundaehaebyeon-ro area, Haeundae-gu, Busan<br>     推薦：在地人氣烤肉店。     </div>`)[0];
+            popup_0e4b7c03132a6b5cf3cde548a779bf53.setContent(html_2e6d4c8f4846314425ab018c6bec32cb);
+        
+
+        marker_d8b1ce88edb6cdae7f08a4842008a483.bindPopup(popup_0e4b7c03132a6b5cf3cde548a779bf53)
+        ;
+
+        
+    
+    
+            marker_d8b1ce88edb6cdae7f08a4842008a483.bindTooltip(
+                `<div>
+                     88炭火烤肉
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_1148b783b7fd8604e4ab2ea4df7eaed5 = L.marker(
+                [35.0951, 129.0254],
+                {}
+            ).addTo(marker_cluster_0fb4afa03f228562ff27c5d0e6673bad);
+        
+    
+            var icon_53c0721845c997229ca475f1ba3ac959 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_1148b783b7fd8604e4ab2ea4df7eaed5.setIcon(icon_53c0721845c997229ca475f1ba3ac959);
+        
+    
+        var popup_dfd4fe90c5304ec25c127e190f23e2dd = L.popup({"maxWidth": 320});
+
+        
+            var html_7bd847a192f79e5661944515db6ac1bc = $(`<div id="html_7bd847a192f79e5661944515db6ac1bc" style="width: 100.0%; height: 100.0%;">     <b>本家涼拌生魚片</b><br>     類型：美食<br>     地址：Near Jung-gu/Yeongdo coast, Busan<br>     推薦：港邊辣拌生魚片名店。     </div>`)[0];
+            popup_dfd4fe90c5304ec25c127e190f23e2dd.setContent(html_7bd847a192f79e5661944515db6ac1bc);
+        
+
+        marker_1148b783b7fd8604e4ab2ea4df7eaed5.bindPopup(popup_dfd4fe90c5304ec25c127e190f23e2dd)
+        ;
+
+        
+    
+    
+            marker_1148b783b7fd8604e4ab2ea4df7eaed5.bindTooltip(
+                `<div>
+                     本家涼拌生魚片
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_b802f2bd608fc2f2f344994b2189598f = L.marker(
+                [35.1633, 129.158],
+                {}
+            ).addTo(marker_cluster_0fb4afa03f228562ff27c5d0e6673bad);
+        
+    
+            var icon_9e25497dceaad8f8793ce7d459a07be4 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_b802f2bd608fc2f2f344994b2189598f.setIcon(icon_9e25497dceaad8f8793ce7d459a07be4);
+        
+    
+        var popup_dcf097c6b9874ed7db3b17042181421d = L.popup({"maxWidth": 320});
+
+        
+            var html_5fd560aa8079fcf21773a3a741c2ccba = $(`<div id="html_5fd560aa8079fcf21773a3a741c2ccba" style="width: 100.0%; height: 100.0%;">     <b>松亭三代豬肉湯飯</b><br>     類型：美食<br>     地址：Songjeong-dong, Haeundae-gu, Busan<br>     推薦：在地人推薦家常味。     </div>`)[0];
+            popup_dcf097c6b9874ed7db3b17042181421d.setContent(html_5fd560aa8079fcf21773a3a741c2ccba);
+        
+
+        marker_b802f2bd608fc2f2f344994b2189598f.bindPopup(popup_dcf097c6b9874ed7db3b17042181421d)
+        ;
+
+        
+    
+    
+            marker_b802f2bd608fc2f2f344994b2189598f.bindTooltip(
+                `<div>
+                     松亭三代豬肉湯飯
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_41429358504b925566d53ecbed54c055 = L.marker(
+                [35.2092, 129.0726],
+                {}
+            ).addTo(marker_cluster_0fb4afa03f228562ff27c5d0e6673bad);
+        
+    
+            var icon_96fb13e7a46f38f7f8422b8a0f724045 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_41429358504b925566d53ecbed54c055.setIcon(icon_96fb13e7a46f38f7f8422b8a0f724045);
+        
+    
+        var popup_bd18444cfeeddda286188940556fe226 = L.popup({"maxWidth": 320});
+
+        
+            var html_002506a194a4b05aa56e9fca0b0d5b03 = $(`<div id="html_002506a194a4b05aa56e9fca0b0d5b03" style="width: 100.0%; height: 100.0%;">     <b>東萊蔥餅（名店群）</b><br>     類型：美食<br>     地址：Myeongnyun-ro area, Dongnae-gu, Busan<br>     推薦：釜山名產蔥煎餅，多家老店可選。     </div>`)[0];
+            popup_bd18444cfeeddda286188940556fe226.setContent(html_002506a194a4b05aa56e9fca0b0d5b03);
+        
+
+        marker_41429358504b925566d53ecbed54c055.bindPopup(popup_bd18444cfeeddda286188940556fe226)
+        ;
+
+        
+    
+    
+            marker_41429358504b925566d53ecbed54c055.bindTooltip(
+                `<div>
+                     東萊蔥餅（名店群）
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_623768b912a0a8af30cb70061bc70c95 = L.marker(
+                [35.1618, 129.0467],
+                {}
+            ).addTo(marker_cluster_0fb4afa03f228562ff27c5d0e6673bad);
+        
+    
+            var icon_b87949034756faa01008f5adc949fc8e = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_623768b912a0a8af30cb70061bc70c95.setIcon(icon_b87949034756faa01008f5adc949fc8e);
+        
+    
+        var popup_798c13dc44153e83e934f9c9c62b4f5c = L.popup({"maxWidth": 320});
+
+        
+            var html_89a782b2c6bce930cd54c7ee355f699f = $(`<div id="html_89a782b2c6bce930cd54c7ee355f699f" style="width: 100.0%; height: 100.0%;">     <b>密陽血腸湯飯（連鎖）</b><br>     類型：美食<br>     地址：Branches across Busan<br>     推薦：血腸湯飯連鎖品牌，多家分店。     </div>`)[0];
+            popup_798c13dc44153e83e934f9c9c62b4f5c.setContent(html_89a782b2c6bce930cd54c7ee355f699f);
+        
+
+        marker_623768b912a0a8af30cb70061bc70c95.bindPopup(popup_798c13dc44153e83e934f9c9c62b4f5c)
+        ;
+
+        
+    
+    
+            marker_623768b912a0a8af30cb70061bc70c95.bindTooltip(
+                `<div>
+                     密陽血腸湯飯（連鎖）
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var marker_5d6f3ede3f783f9b218d7b59b4d9252e = L.marker(
+                [35.1602, 129.1625],
+                {}
+            ).addTo(marker_cluster_0fb4afa03f228562ff27c5d0e6673bad);
+        
+    
+            var icon_2ea7dfa44c41ffec89de473cc727e95a = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_5d6f3ede3f783f9b218d7b59b4d9252e.setIcon(icon_2ea7dfa44c41ffec89de473cc727e95a);
+        
+    
+        var popup_777699d2beef329aacc4e56c3101b7fb = L.popup({"maxWidth": 320});
+
+        
+            var html_78c597fb9ac1055a8ae40a7332a935ee = $(`<div id="html_78c597fb9ac1055a8ae40a7332a935ee" style="width: 100.0%; height: 100.0%;">     <b>海雲臺市場小吃街</b><br>     類型：美食<br>     地址：Gunam-ro 41beon-gil, Haeundae-gu, Busan<br>     推薦：各式街頭小吃高度集中。     </div>`)[0];
+            popup_777699d2beef329aacc4e56c3101b7fb.setContent(html_78c597fb9ac1055a8ae40a7332a935ee);
+        
+
+        marker_5d6f3ede3f783f9b218d7b59b4d9252e.bindPopup(popup_777699d2beef329aacc4e56c3101b7fb)
+        ;
+
+        
+    
+    
+            marker_5d6f3ede3f783f9b218d7b59b4d9252e.bindTooltip(
+                `<div>
+                     海雲臺市場小吃街
+                 </div>`,
+                {"sticky": true}
+            );
+        
+    
+            var layer_control_5abed4dc68dcafcd38a5427995597115 = {
+                base_layers : {
+                    "cartodbpositron" : tile_layer_aa6b6235cf3910b957b64776273050fc,
+                },
+                overlays :  {
+                    "\u666f\u9ede" : feature_group_c5ff60dd84676b552ac3de62e61adc37,
+                    "\u7f8e\u98df" : feature_group_6e0e7c0406249135140bccd83d5d504c,
+                },
+            };
+            L.control.layers(
+                layer_control_5abed4dc68dcafcd38a5427995597115.base_layers,
+                layer_control_5abed4dc68dcafcd38a5427995597115.overlays,
+                {"autoZIndex": true, "collapsed": false, "position": "topright"}
+            ).addTo(map_4c2fa87998ecb4839b1e7b3e50847211);
+        
+</script>
+</html>
